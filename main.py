@@ -31,9 +31,15 @@ def validate(line: str) -> None:
     if len(line) > MAX_CHARS:
         raise ValueError(f"line is {len(line)} chars, over the {MAX_CHARS} limit")
     lowered = line.lower()
+    # The judge brief asks for four things: the fridge-light-at-3-a.m.
+    # framing, a concrete leftover, a mumbled excuse (quoted), and who
+    # gets blamed at breakfast. Guard each one so a careless edit to
+    # line.txt cannot silently drop a required beat.
     for needle in ("3 a.m.", "lasagna", "breakfast", "cat"):
         if needle not in lowered:
             raise ValueError(f"line must mention {needle!r}")
+    if "'" not in line:
+        raise ValueError("line must quote the mumbled excuse")
 
 
 def main() -> int:
